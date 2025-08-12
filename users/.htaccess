@@ -1,0 +1,18 @@
+# ===============
+# UPLOAD FOLDER SECURITY
+# ===============
+
+# Zuia script execution kabisa
+<FilesMatch "\.(phtml|php3|php4|php5|exe|sh|pl|cgi)$">
+  Order Deny,Allow
+  Deny from all
+</FilesMatch>
+
+# Zuia directory listing
+Options -Indexes
+
+# Zuia access kwa .htaccess ndani ya folder hii
+<Files .htaccess>
+  Order allow,deny
+  Deny from all
+</Files>

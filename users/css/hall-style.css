@@ -1,0 +1,89 @@
+main.content {
+      flex: 1;
+      padding: 30px;
+      background: white;
+      border-radius: 10px;
+      margin: 20px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      max-width: 100%;
+      align-self: flex-start;
+    }
+
+    h2.page-title {
+      margin-bottom: 25px;
+      color: #2a5298;
+    }
+
+    form label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+
+    form textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .amenities-checkboxes label {
+      font-weight: normal;
+      margin-right: 15px;
+      display: inline-block;
+    }
+
+    button {
+      background-color: #2a5298;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: 700;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #1a3a6e;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: #2a5298;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .dashboard {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+      }
+
+      main.content {
+        margin: 20px 10px;
+        max-width: none;
+      }
+    }

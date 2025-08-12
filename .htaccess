@@ -1,0 +1,33 @@
+# ========================
+# SECURITY BASELINE RULES
+# ========================
+
+# Prevent Viewing contents of directories without an index file
+Options -Indexes
+
+# Allow mod_rewrite for clean URLs (optional)
+Options +FollowSymlinks
+RewriteEngine On
+
+# Clean URL support (e.g. /vendor-request → vendor-request.php)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# Prevent access for secret files (.env, .git, etc.)
+<FilesMatch "^\.">
+  Order allow,deny
+  Deny from all
+</FilesMatch>
+
+# Prevent access for .htaccess itself
+<Files .htaccess>
+  Order allow,deny
+  Deny from all
+</Files>
+
+# Prevent access for system/php shells files
+<FilesMatch "\.(ini|log|sh|bak|inc|swp|sql|env)$">
+  Order allow,deny
+  Deny from all
+</FilesMatch>
